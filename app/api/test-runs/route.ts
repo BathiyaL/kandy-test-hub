@@ -3,6 +3,7 @@ import type { TestRunSummary } from "@/lib/test-data"
 
 const API_BASE_URL =
   process.env.TEST_RUNS_API_BASE_URL ?? "http://localhost:8080"
+const UPSTREAM_TIMEOUT_MS = 10_000
 
 const ENDPOINTS = {
   testRuns: "api/v1/test-runs",
@@ -22,6 +23,10 @@ function getAuthorization(request: Request) {
         ).toString("base64")}`
       : undefined)
   )
+}
+
+function isUpstreamTimeout(error: unknown) {
+  return error instanceof Error && error.name === "TimeoutError"
 }
 
 function logUpstreamFailure({
@@ -79,6 +84,7 @@ export async function POST(request: Request) {
         ...(authorization && { authorization }),
       },
       body: payload,
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
     })
 
     const responseBody = await response.text()
@@ -106,9 +112,14 @@ export async function POST(request: Request) {
       url: upstreamUrl?.toString(),
       error,
     })
+    const timedOut = isUpstreamTimeout(error)
     return NextResponse.json(
-      { error: "Failed to send test run to upstream service" },
-      { status: 502 },
+      {
+        error: timedOut
+          ? "Upstream request timed out"
+          : "Failed to send test run to upstream service",
+      },
+      { status: timedOut ? 504 : 502 },
     )
   }
 }
@@ -125,6 +136,7 @@ export async function GET(request: Request) {
     const response = await fetch(sourceUrl, {
       cache: "no-store",
       headers: authorization ? { authorization } : undefined,
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
     })
 
     if (!response.ok) {
@@ -152,9 +164,14 @@ export async function GET(request: Request) {
       url: sourceUrl?.toString(),
       error,
     })
+    const timedOut = isUpstreamTimeout(error)
     return NextResponse.json(
-      { error: "Failed to fetch test runs from upstream service" },
-      { status: 502 },
+      {
+        error: timedOut
+          ? "Upstream request timed out"
+          : "Failed to fetch test runs from upstream service",
+      },
+      { status: timedOut ? 504 : 502 },
     )
   }
 }
