@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto"
 import { NextResponse } from "next/server"
 import type { TestRunSummary } from "@/lib/test-data"
 
@@ -30,6 +31,8 @@ function isUpstreamTimeout(error: unknown) {
 }
 
 function logUpstreamFailure({
+  requestId,
+  durationMs,
   method,
   endpoint,
   url,
@@ -38,6 +41,8 @@ function logUpstreamFailure({
   responseBody,
   error,
 }: {
+  requestId: string
+  durationMs: number
   method: string
   endpoint: string
   url?: string
@@ -57,6 +62,8 @@ function logUpstreamFailure({
     "upstream_api_failure",
     JSON.stringify({
       timestamp: new Date().toISOString(),
+      requestId,
+      durationMs,
       method,
       endpoint,
       url,
@@ -69,6 +76,8 @@ function logUpstreamFailure({
 }
 
 export async function POST(request: Request) {
+  const requestId = randomUUID()
+  const startedAt = performance.now()
   const endpoint = ENDPOINTS.uploadRaw
   let upstreamUrl: URL | undefined
 
@@ -90,6 +99,8 @@ export async function POST(request: Request) {
     const responseBody = await response.text()
     if (!response.ok) {
       logUpstreamFailure({
+        requestId,
+        durationMs: Math.round(performance.now() - startedAt),
         method: "POST",
         endpoint,
         url: upstreamUrl.toString(),
@@ -103,10 +114,13 @@ export async function POST(request: Request) {
       status: response.status,
       headers: {
         "Content-Type": response.headers.get("Content-Type") ?? "application/json",
+        "X-Request-ID": requestId,
       },
     })
   } catch (error) {
     logUpstreamFailure({
+      requestId,
+      durationMs: Math.round(performance.now() - startedAt),
       method: "POST",
       endpoint,
       url: upstreamUrl?.toString(),
@@ -119,12 +133,17 @@ export async function POST(request: Request) {
           ? "Upstream request timed out"
           : "Failed to send test run to upstream service",
       },
-      { status: timedOut ? 504 : 502 },
+      {
+        status: timedOut ? 504 : 502,
+        headers: { "X-Request-ID": requestId },
+      },
     )
   }
 }
 
 export async function GET(request: Request) {
+  const requestId = randomUUID()
+  const startedAt = performance.now()
   const endpoint = ENDPOINTS.testRuns
   let sourceUrl: URL | undefined
 
@@ -142,6 +161,8 @@ export async function GET(request: Request) {
     if (!response.ok) {
       const responseBody = await response.text()
       logUpstreamFailure({
+        requestId,
+        durationMs: Math.round(performance.now() - startedAt),
         method: "GET",
         endpoint,
         url: sourceUrl.toString(),
@@ -151,14 +172,21 @@ export async function GET(request: Request) {
       })
       return NextResponse.json(
         { error: "Failed to fetch test runs from upstream service" },
-        { status: response.status },
+        {
+          status: response.status,
+          headers: { "X-Request-ID": requestId },
+        },
       )
     }
 
     const data = (await response.json()) as TestRunSummary[]
-    return NextResponse.json(data)
+    return NextResponse.json(data, {
+      headers: { "X-Request-ID": requestId },
+    })
   } catch (error) {
     logUpstreamFailure({
+      requestId,
+      durationMs: Math.round(performance.now() - startedAt),
       method: "GET",
       endpoint,
       url: sourceUrl?.toString(),
@@ -171,7 +199,10 @@ export async function GET(request: Request) {
           ? "Upstream request timed out"
           : "Failed to fetch test runs from upstream service",
       },
-      { status: timedOut ? 504 : 502 },
+      {
+        status: timedOut ? 504 : 502,
+        headers: { "X-Request-ID": requestId },
+      },
     )
   }
 }
