@@ -75,7 +75,7 @@ function ReportContent({ runId, report }: { runId: string; report: BrunoReport }
   const passPercent = summary.totalRequests ? Math.round(summary.passedRequests / summary.totalRequests * 100) : 0
 
   return (
-    <main className="min-h-screen bg-background px-4 py-5 text-foreground sm:px-6 lg:px-8">
+    <main className="flex-1 space-y-5 p-4 text-foreground sm:p-6 lg:p-8">
       <div className="mx-auto flex max-w-[1500px] flex-col gap-5">
         <Link href="/" className="flex w-fit items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground">
           <ArrowLeft className="size-3.5" /> Test Runs <span>/</span> <span className="text-primary">#{runId}</span>
@@ -337,8 +337,7 @@ function Metric({ label, total, passed, failed }: { label: string; total: number
 }
 
 function ReportState({ title, description, isError = false }: { title: string; description: string; isError?: boolean }) {
-  return <main className="flex min-h-screen items-center justify-center bg-background px-4"><div className="flex max-w-md flex-col items-center gap-3 text-center"><span className={cn("flex size-11 items-center justify-center rounded-full", isError ? "bg-fail/10 text-fail" : "bg-muted text-muted-foreground")}>{isError ? <AlertCircle /> : <Clock3 />}</span><h1 className="text-lg font-semibold">{title}</h1><p className="text-sm leading-relaxed text-muted-foreground">{description}</p><Button variant="outline" onClick={() => window.location.reload()}>Try again</Button><Link href="/" className="text-sm text-primary hover:underline">Back to test runs</Link></div></main>
-}
+return <main className="flex flex-1 items-center justify-center px-4 py-10"><div className="flex max-w-md flex-col items-center gap-3 text-center"><span className={cn("flex size-11 items-center justify-center rounded-full", isError ? "bg-fail/10 text-fail" : "bg-muted text-muted-foreground")}>{isError ? <AlertCircle /> : <Clock3 />}</span><h1 className="text-lg font-semibold">{title}</h1><p className="text-sm leading-relaxed text-muted-foreground">{description}</p><Button variant="outline" onClick={() => window.location.reload()}>Try again</Button><Link href="/" className="text-sm text-primary hover:underline">Back to test runs</Link></div></main>}
 
 function getSummary(iteration?: BrunoIteration) {
   const summary = iteration?.summary
