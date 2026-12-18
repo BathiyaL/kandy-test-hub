@@ -1,0 +1,3253 @@
+[
+  {
+    "iterationIndex": 0,
+    "summary": {
+      "totalRequests": 50,
+      "passedRequests": 44,
+      "failedRequests": 6,
+      "errorRequests": 0,
+      "totalTests": 100,
+      "passedTests": 94,
+      "failedTests": 6,
+      "totalAssertions": 100,
+      "passedAssertions": 94,
+      "failedAssertions": 6
+    },
+    "results": [
+      {
+        "test": {
+          "filename": "Pet/Create Pet.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://api.example.com/pet/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          }
+        },
+        "response": {
+          "status": 201,
+          "statusText": "Created",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-0"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/pet/101",
+          "responseTime": 42
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "201",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.042,
+        "name": "Create Pet",
+        "path": "Pet/Create Pet.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Pet/Get Pet By ID.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/pet/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-1"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/pet/101",
+          "responseTime": 79
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.079,
+        "name": "Get Pet By ID",
+        "path": "Pet/Get Pet By ID.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Pet/Update Pet.bru"
+        },
+        "request": {
+          "method": "PUT",
+          "url": "https://api.example.com/pet/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-2"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/pet/101",
+          "responseTime": 116
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.116,
+        "name": "Update Pet",
+        "path": "Pet/Update Pet.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Pet/Delete Pet.bru"
+        },
+        "request": {
+          "method": "DELETE",
+          "url": "https://api.example.com/pet/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-3"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/pet/101",
+          "responseTime": 153
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.153,
+        "name": "Delete Pet",
+        "path": "Pet/Delete Pet.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Pet/Find By Status.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/pet/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-4"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/pet/101",
+          "responseTime": 190
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.19,
+        "name": "Find By Status",
+        "path": "Pet/Find By Status.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Pet/Upload Image.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/pet/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-5"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/pet/101",
+          "responseTime": 227
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.227,
+        "name": "Upload Image",
+        "path": "Pet/Upload Image.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Pet/Get Invalid Pet.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/pet/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-6"
+          },
+          "data": {
+            "code": 404,
+            "message": "Resource not found"
+          },
+          "url": "https://api.example.com/pet/101",
+          "responseTime": 264
+        },
+        "error": null,
+        "status": "fail",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "fail",
+            "error": "Expected 404 to equal 200"
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "fail",
+            "error": "Expected 404 to equal 200"
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.264,
+        "name": "Get Invalid Pet",
+        "path": "Pet/Get Invalid Pet.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Pet/Create Invalid Pet.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/pet/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-7"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/pet/101",
+          "responseTime": 301
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.301,
+        "name": "Create Invalid Pet",
+        "path": "Pet/Create Invalid Pet.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Pet/Find By Tags.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/pet/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-8"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/pet/101",
+          "responseTime": 338
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.338,
+        "name": "Find By Tags",
+        "path": "Pet/Find By Tags.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Pet/Validate Pet.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/pet/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-9"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/pet/101",
+          "responseTime": 55
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.055,
+        "name": "Validate Pet",
+        "path": "Pet/Validate Pet.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Store/Create Order.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://api.example.com/store/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          }
+        },
+        "response": {
+          "status": 201,
+          "statusText": "Created",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-10"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/store/101",
+          "responseTime": 115
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "201",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.115,
+        "name": "Create Order",
+        "path": "Store/Create Order.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Store/Get Order.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/store/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-11"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/store/101",
+          "responseTime": 152
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.152,
+        "name": "Get Order",
+        "path": "Store/Get Order.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Store/Delete Order.bru"
+        },
+        "request": {
+          "method": "PUT",
+          "url": "https://api.example.com/store/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-12"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/store/101",
+          "responseTime": 189
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.189,
+        "name": "Delete Order",
+        "path": "Store/Delete Order.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Store/Get Inventory.bru"
+        },
+        "request": {
+          "method": "DELETE",
+          "url": "https://api.example.com/store/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-13"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/store/101",
+          "responseTime": 226
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.226,
+        "name": "Get Inventory",
+        "path": "Store/Get Inventory.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Store/Invalid Order.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/store/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-14"
+          },
+          "data": {
+            "code": 404,
+            "message": "Resource not found"
+          },
+          "url": "https://api.example.com/store/101",
+          "responseTime": 263
+        },
+        "error": null,
+        "status": "fail",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "fail",
+            "error": "Expected 404 to equal 200"
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "fail",
+            "error": "Expected 404 to equal 200"
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.263,
+        "name": "Invalid Order",
+        "path": "Store/Invalid Order.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Store/Update Order.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/store/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-15"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/store/101",
+          "responseTime": 300
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.3,
+        "name": "Update Order",
+        "path": "Store/Update Order.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Store/List Orders.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/store/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-16"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/store/101",
+          "responseTime": 337
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.337,
+        "name": "List Orders",
+        "path": "Store/List Orders.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Store/Order Validation.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/store/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-17"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/store/101",
+          "responseTime": 54
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.054,
+        "name": "Order Validation",
+        "path": "Store/Order Validation.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Store/Check Stock.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/store/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-18"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/store/101",
+          "responseTime": 91
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.091,
+        "name": "Check Stock",
+        "path": "Store/Check Stock.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Store/Order Status.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/store/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-19"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/store/101",
+          "responseTime": 128
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.128,
+        "name": "Order Status",
+        "path": "Store/Order Status.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "User/Create User.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://api.example.com/user/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": {
+            "id": 101,
+            "name": "John Doe",
+            "status": "available"
+          }
+        },
+        "response": {
+          "status": 201,
+          "statusText": "Created",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-20"
+          },
+          "data": {
+            "id": 101,
+            "name": "John Doe",
+            "status": "available"
+          },
+          "url": "https://api.example.com/user/101",
+          "responseTime": 188
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "201",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.188,
+        "name": "Create User",
+        "path": "User/Create User.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "User/Get User Profile.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/user/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-21"
+          },
+          "data": {
+            "code": 404,
+            "message": "Resource not found"
+          },
+          "url": "https://api.example.com/user/101",
+          "responseTime": 225
+        },
+        "error": null,
+        "status": "fail",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "fail",
+            "error": "Expected 404 to equal 200"
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "fail",
+            "error": "Expected 404 to equal 200"
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.225,
+        "name": "Get User Profile",
+        "path": "User/Get User Profile.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "User/Update User.bru"
+        },
+        "request": {
+          "method": "PUT",
+          "url": "https://api.example.com/user/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": {
+            "id": 101,
+            "name": "John Doe",
+            "status": "available"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-22"
+          },
+          "data": {
+            "id": 101,
+            "name": "John Doe",
+            "status": "available"
+          },
+          "url": "https://api.example.com/user/101",
+          "responseTime": 262
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.262,
+        "name": "Update User",
+        "path": "User/Update User.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "User/Delete User.bru"
+        },
+        "request": {
+          "method": "DELETE",
+          "url": "https://api.example.com/user/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-23"
+          },
+          "data": {
+            "id": 101,
+            "name": "John Doe",
+            "status": "available"
+          },
+          "url": "https://api.example.com/user/101",
+          "responseTime": 299
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.299,
+        "name": "Delete User",
+        "path": "User/Delete User.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "User/List Users.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/user/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-24"
+          },
+          "data": {
+            "id": 101,
+            "name": "John Doe",
+            "status": "available"
+          },
+          "url": "https://api.example.com/user/101",
+          "responseTime": 336
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.336,
+        "name": "List Users",
+        "path": "User/List Users.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "User/Find User.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/user/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-25"
+          },
+          "data": {
+            "id": 101,
+            "name": "John Doe",
+            "status": "available"
+          },
+          "url": "https://api.example.com/user/101",
+          "responseTime": 53
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.053,
+        "name": "Find User",
+        "path": "User/Find User.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "User/Invalid Username.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/user/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-26"
+          },
+          "data": {
+            "id": 101,
+            "name": "John Doe",
+            "status": "available"
+          },
+          "url": "https://api.example.com/user/101",
+          "responseTime": 90
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.09,
+        "name": "Invalid Username",
+        "path": "User/Invalid Username.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "User/Create Users.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/user/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-27"
+          },
+          "data": {
+            "id": 101,
+            "name": "John Doe",
+            "status": "available"
+          },
+          "url": "https://api.example.com/user/101",
+          "responseTime": 127
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.127,
+        "name": "Create Users",
+        "path": "User/Create Users.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "User/User Preferences.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/user/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-28"
+          },
+          "data": {
+            "id": 101,
+            "name": "John Doe",
+            "status": "available"
+          },
+          "url": "https://api.example.com/user/101",
+          "responseTime": 164
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.164,
+        "name": "User Preferences",
+        "path": "User/User Preferences.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "User/Validate User.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/user/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-29"
+          },
+          "data": {
+            "id": 101,
+            "name": "John Doe",
+            "status": "available"
+          },
+          "url": "https://api.example.com/user/101",
+          "responseTime": 201
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.201,
+        "name": "Validate User",
+        "path": "User/Validate User.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Authentication/Login.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://api.example.com/authentication/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          }
+        },
+        "response": {
+          "status": 201,
+          "statusText": "Created",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-30"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/authentication/101",
+          "responseTime": 261
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "201",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.261,
+        "name": "Login",
+        "path": "Authentication/Login.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Authentication/Logout.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/authentication/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-31"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/authentication/101",
+          "responseTime": 298
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.298,
+        "name": "Logout",
+        "path": "Authentication/Logout.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Authentication/Refresh Token.bru"
+        },
+        "request": {
+          "method": "PUT",
+          "url": "https://api.example.com/authentication/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-32"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/authentication/101",
+          "responseTime": 335
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.335,
+        "name": "Refresh Token",
+        "path": "Authentication/Refresh Token.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Authentication/Invalid Login.bru"
+        },
+        "request": {
+          "method": "DELETE",
+          "url": "https://api.example.com/authentication/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-33"
+          },
+          "data": {
+            "code": 404,
+            "message": "Resource not found"
+          },
+          "url": "https://api.example.com/authentication/101",
+          "responseTime": 52
+        },
+        "error": null,
+        "status": "fail",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "fail",
+            "error": "Expected 404 to equal 200"
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "fail",
+            "error": "Expected 404 to equal 200"
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.052,
+        "name": "Invalid Login",
+        "path": "Authentication/Invalid Login.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Authentication/Expired Token.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/authentication/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-34"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/authentication/101",
+          "responseTime": 89
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.089,
+        "name": "Expired Token",
+        "path": "Authentication/Expired Token.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Authentication/Validate Token.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/authentication/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-35"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/authentication/101",
+          "responseTime": 126
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.126,
+        "name": "Validate Token",
+        "path": "Authentication/Validate Token.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Authentication/Missing Token.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/authentication/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-36"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/authentication/101",
+          "responseTime": 163
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.163,
+        "name": "Missing Token",
+        "path": "Authentication/Missing Token.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Authentication/Check Permissions.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/authentication/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-37"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/authentication/101",
+          "responseTime": 200
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.2,
+        "name": "Check Permissions",
+        "path": "Authentication/Check Permissions.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Authentication/Invalid Token.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/authentication/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-38"
+          },
+          "data": {
+            "code": 404,
+            "message": "Resource not found"
+          },
+          "url": "https://api.example.com/authentication/101",
+          "responseTime": 237
+        },
+        "error": null,
+        "status": "fail",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "fail",
+            "error": "Expected 404 to equal 200"
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "fail",
+            "error": "Expected 404 to equal 200"
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.237,
+        "name": "Invalid Token",
+        "path": "Authentication/Invalid Token.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Authentication/Session Status.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/authentication/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-39"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/authentication/101",
+          "responseTime": 274
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.274,
+        "name": "Session Status",
+        "path": "Authentication/Session Status.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Health/Health Check.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://api.example.com/health/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          }
+        },
+        "response": {
+          "status": 201,
+          "statusText": "Created",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-40"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/health/101",
+          "responseTime": 334
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "201",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.334,
+        "name": "Health Check",
+        "path": "Health/Health Check.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Health/Readiness Check.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/health/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-41"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/health/101",
+          "responseTime": 51
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.051,
+        "name": "Readiness Check",
+        "path": "Health/Readiness Check.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Health/Liveness Check.bru"
+        },
+        "request": {
+          "method": "PUT",
+          "url": "https://api.example.com/health/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-42"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/health/101",
+          "responseTime": 88
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.088,
+        "name": "Liveness Check",
+        "path": "Health/Liveness Check.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Health/Database Status.bru"
+        },
+        "request": {
+          "method": "DELETE",
+          "url": "https://api.example.com/health/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-43"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/health/101",
+          "responseTime": 125
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.125,
+        "name": "Database Status",
+        "path": "Health/Database Status.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Health/Service Status.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/health/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-44"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/health/101",
+          "responseTime": 162
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.162,
+        "name": "Service Status",
+        "path": "Health/Service Status.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Health/Version Check.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/health/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-45"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/health/101",
+          "responseTime": 199
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.199,
+        "name": "Version Check",
+        "path": "Health/Version Check.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Health/Cache Status.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/health/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-46"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/health/101",
+          "responseTime": 236
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.236,
+        "name": "Cache Status",
+        "path": "Health/Cache Status.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Health/Dependency Check.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/health/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-47"
+          },
+          "data": {
+            "code": 404,
+            "message": "Resource not found"
+          },
+          "url": "https://api.example.com/health/101",
+          "responseTime": 273
+        },
+        "error": null,
+        "status": "fail",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "fail",
+            "error": "Expected 404 to equal 200"
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "fail",
+            "error": "Expected 404 to equal 200"
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.273,
+        "name": "Dependency Check",
+        "path": "Health/Dependency Check.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Health/API Status.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/health/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-48"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/health/101",
+          "responseTime": 310
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.31,
+        "name": "API Status",
+        "path": "Health/API Status.bru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "Health/Metrics.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.example.com/health/101",
+          "headers": {
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "Content-Type": "application/json"
+          },
+          "data": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-type": "application/json",
+            "cache-control": "no-cache",
+            "x-request-id": "req-49"
+          },
+          "data": {
+            "id": 101,
+            "name": "Max",
+            "status": "available"
+          },
+          "url": "https://api.example.com/health/101",
+          "responseTime": 347
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "lhs": "res.status",
+            "operator": "eq",
+            "rhs": "200",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "lhs": "res.headers['content-type']",
+            "operator": "eq",
+            "rhs": "application/json",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Response status matches expected value",
+            "status": "pass",
+            "error": null
+          },
+          {
+            "description": "Response content type is JSON",
+            "status": "pass",
+            "error": null
+          }
+        ],
+        "runDuration": 0.347,
+        "name": "Metrics",
+        "path": "Health/Metrics.bru",
+        "iterationIndex": 0
+      }
+    ]
+  }
+]
