@@ -29,6 +29,7 @@ import {
   type BrunoReport,
 } from "@/lib/bruno-report"
 import { cn } from "@/lib/utils"
+import type { TestRunSummary } from "@/lib/test-data"
 
 type DetailTab = "Request" | "Response" | "Tests" | "Assertions" | "Errors"
 type StatusFilter = "All requests" | "Passed" | "Failed"
@@ -46,16 +47,41 @@ const fetcher = async (url: string): Promise<unknown> => {
 
 export function BrunoReportViewer({ runId }: { runId: string }) {
   const { data, error, isLoading } = useSWR(`/api/test-runs/${encodeURIComponent(runId)}/report`, fetcher)
+  const { data: summaries, isLoading: summariesLoading } = useSWR<TestRunSummary[]>(
+    "/api/test-runs",
+    async (url: string) => {
+      const response = await fetcher(url)
+      return Array.isArray(response) ? response as TestRunSummary[] : []
+    },
+  )
+  const matchingSummary = summaries?.find((summary) => String(summary.testRunId) === runId)
   const parsed = useMemo(() => {
     if (data === undefined) return null
     try {
-      return { report: parseBrunoReport(data), error: null }
+      const report = parseBrunoReport(data)
+      const metadata = report.metadata
+      return {
+        report: {
+          ...report,
+          metadata: {
+            ...metadata,
+            testRunId: metadata.testRunId ?? matchingSummary?.testRunId,
+            name: metadata.name?.trim() || matchingSummary?.name,
+            systemUnderTest: metadata.systemUnderTest?.trim() || matchingSummary?.systemUnderTest,
+            buildVersion: metadata.buildVersion?.trim() || matchingSummary?.buildVersion,
+            executedAt: metadata.executedAt?.trim() || matchingSummary?.executedAt,
+            source: metadata.source?.trim() || matchingSummary?.source,
+            executedUser: metadata.executedUser?.trim() || matchingSummary?.executedUser,
+          },
+        },
+        error: null,
+      }
     } catch (parseError) {
       return { report: null, error: parseError instanceof Error ? parseError.message : "Unsupported Bruno report." }
     }
-  }, [data])
+  }, [data, matchingSummary])
 
-  if (isLoading) return <ReportState title="Loading test run" description="Fetching the Bruno execution report…" />
+  if (isLoading || summariesLoading) return <ReportState title="Loading test run" description="Fetching the Bruno execution report…" />
   if (error) return <ReportState title="Couldn’t load this test run" description={error.message} isError />
   if (parsed?.error) return <ReportState title="Unsupported report" description={parsed.error} isError />
   if (!parsed?.report) return <ReportState title="No report data" description="The API returned an empty response." />
@@ -337,7 +363,8 @@ function Metric({ label, total, passed, failed }: { label: string; total: number
 }
 
 function ReportState({ title, description, isError = false }: { title: string; description: string; isError?: boolean }) {
-return <main className="flex flex-1 items-center justify-center px-4 py-10"><div className="flex max-w-md flex-col items-center gap-3 text-center"><span className={cn("flex size-11 items-center justify-center rounded-full", isError ? "bg-fail/10 text-fail" : "bg-muted text-muted-foreground")}>{isError ? <AlertCircle /> : <Clock3 />}</span><h1 className="text-lg font-semibold">{title}</h1><p className="text-sm leading-relaxed text-muted-foreground">{description}</p><Button variant="outline" onClick={() => window.location.reload()}>Try again</Button><Link href="/" className="text-sm text-primary hover:underline">Back to test runs</Link></div></main>}
+  return <main className="flex flex-1 items-center justify-center px-4 py-10"><div className="flex max-w-md flex-col items-center gap-3 text-center"><span className={cn("flex size-11 items-center justify-center rounded-full", isError ? "bg-fail/10 text-fail" : "bg-muted text-muted-foreground")}>{isError ? <AlertCircle /> : <Clock3 />}</span><h1 className="text-lg font-semibold">{title}</h1><p className="text-sm leading-relaxed text-muted-foreground">{description}</p><Button variant="outline" onClick={() => window.location.reload()}>Try again</Button><Link href="/" className="text-sm text-primary hover:underline">Back to test runs</Link></div></main>
+}
 
 function getSummary(iteration?: BrunoIteration) {
   const summary = iteration?.summary
